@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>Ziyad Scanner AI — EXPLOSION</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364c;--muted:#93a4ba;--green:#27c78a;--blue:#69a7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf3fa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+header{padding:22px 18px;background:linear-gradient(120deg,#14243a,#101827);border-bottom:1px solid var(--line)}
+h1{margin:0 0 6px;font-size:23px}.sub{color:var(--muted);font-size:13px}
+main{max-width:1200px;margin:auto;padding:16px;display:grid;gap:14px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.metric{font-size:24px;font-weight:750;margin-top:6px}.muted{color:var(--muted);font-size:12px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}input,select,button{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0c1727;color:#edf3fa;font-size:14px}
+button{background:#176b55;border:0;font-weight:700;cursor:pointer}button:disabled{opacity:.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions button{width:auto;min-width:140px}
+.status{padding:10px 12px;border-radius:9px;background:#0c1727;color:var(--muted);font-size:13px;margin-top:10px}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:850px;font-size:13px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}
+.buy{color:var(--green);font-weight:800}.empty{text-align:center;color:var(--muted);padding:28px}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#123c34;color:#7ce0b8;font-size:11px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}summary{cursor:pointer;font-weight:700}
+ul{padding-right:20px;color:var(--muted);line-height:1.9}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:8px}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr 1fr}h1{font-size:20px}}
+</style></head>
+<body>
+<header><h1>◈ Ziyad Scanner AI — EXPLOSION</h1><div class="sub">ماسح Binance Spot · إنذارات مبكرة ومرشحو الانفجار · إشارات شراء فقط · لا ينفذ صفقات</div></header>
+<main>
+<section class="cards">
+ <div class="card"><div class="muted">أزواج USDT النشطة بعد الاستبعادات</div><div class="metric" id="pairs">—</div></div>
+ <div class="card"><div class="muted">اجتازت فلتر السيولة</div><div class="metric" id="liquid">—</div></div>
+ <div class="card"><div class="muted">فرص الانفجار المرصودة</div><div class="metric buy" id="signals">0</div></div>
+ <div class="card"><div class="muted">حالة الفحص</div><div class="metric" style="font-size:17px" id="state">متوقف</div></div>
+</section>
+<section class="panel">
+ <div class="controls">
+  <div><label>الفريم</label><select id="interval"><option value="1m">دقيقة</option><option value="5m" selected>5 دقائق</option><option value="15m">15 دقيقة</option><option value="1h">ساعة</option><option value="4h">4 ساعات</option></select></div>
+  <div><label>أقل حجم تداول 24 ساعة (USDT)</label><input id="minVolume" type="number" value="5000000" min="0" step="500000"></div>
+  <div><label>عدد الشموع لكل زوج</label><select id="candleLimit"><option>120</option><option selected>150</option><option>200</option></select></div>
+ </div>
+ <div class="actions"><button id="scanBtn">ابدأ الفحص</button><button id="stopBtn" disabled>إيقاف الفحص</button><button id="exportBtn" style="background:#29415f">تصدير النتائج CSV</button></div>
+ <div class="status" id="status">جاهز. اضغط «ابدأ الفحص» لجلب بيانات Binance العامة.</div>
+</section>
+<section class="panel">
+ <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px"><strong>مرشحو الانفجار والانفجارات المؤكدة</strong><span class="pill">BUY only</span></div>
+ <div class="tablewrap"><table><thead><tr><th>الزوج</th><th>المرحلة</th><th>السعر</th><th>ارتفاع الشمعة</th><th>مضاعف الحجم</th><th>التقييم الفني</th><th>حجم 24س USDT</th><th>مستوى الإبطال الأولي</th><th>وقت الشمعة</th></tr></thead><tbody id="results"><tr><td colspan="9" class="empty">لا توجد نتائج بعد</td></tr></tbody></table></div>
+</section>
+<details><summary>منطق استراتيجية EXPLOSION الحالية</summary><ul>
+<li>فحص أزواج Binance Spot المقومة بـ USDT فقط، مع استبعاد العملات المستقرة وقائمة محلية محدودة من عملات الميم.</li>
+<li>فلتر حجم تداول 24 ساعة الافتراضي: 5,000,000 USDT.</li>
+<li>مرشح ما قبل الانفجار: ارتفاع الشمعة المغلقة من 0.8% إلى أقل من 3%، وحجم تداول لا يقل عن 2.5 ضعف متوسط آخر 20 شمعة سابقة، مع اختراق قمة 20 شمعة وإغلاق قوي.</li>
+<li>الانفجار المؤكد: ارتفاع الشمعة 3% أو أكثر، وحجم تداول لا يقل عن 3 أضعاف المتوسط، واختراق القمة، وإغلاق قوي، والسعر أعلى EMA20 وEMA50.</li>
+<li>التقييم من 100 هو مقياس فني إرشادي وليس احتمال نجاح أو ضمانًا. مستوى الإبطال الأولي هو أدنى الشمعة المرصودة، وليس أمر وقف خسارة مضمون التنفيذ.</li>
+<li>يعتمد هذا الإصدار على الشموع المغلقة وطلبات Binance REST؛ لا يلتقط حركة الشمعة الحية من بدايتها، ولا يحتوي حاليًا على WebSocket أو محرك أخبار/تحليل أساسي.</li>
+</ul></details>
+<details><summary>تنبيهات وحدود الإصدار</summary><ul>
+<li>الفحص لا ينفذ أي أوامر شراء أو بيع ولا يطلب مفاتيح Binance.</li>
+<li>قد تمنع حدود طلبات Binance أو قيود الشبكة بعض الطلبات؛ لذلك يجب مراجعة حالة الاتصال ووقت آخر تحديث.</li>
+<li>قائمة استبعاد عملات الميم محدودة وغير شاملة، وليست تصنيفًا شرعيًا.</li>
+<li>اختبر الإشارات تاريخيًا واحتسب الرسوم والانزلاق السعري قبل اتخاذ أي قرار. لا تستخدم الإشارة وحدها لاتخاذ قرار تداول.</li>
+</ul></details>
+<footer>EXPLOSION v0.2 · مراقبة وإشارات فقط · النتائج الفنية لا تضمن الربح</footer>
+</main>
+<script src="app.js"></script></body></html>
