@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827">
+<title>Ziyad Scanner AI — EXPLOSION v0.4</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364c;--muted:#93a4ba;--green:#27c78a;--blue:#69a7ff;--orange:#f2a84b;--lime:#a3e635}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf3fa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}header{padding:22px 18px;background:linear-gradient(120deg,#14243a,#101827);border-bottom:1px solid var(--line)}h1{margin:0 0 6px;font-size:23px}.sub{color:var(--muted);font-size:13px}main{max-width:1250px;margin:auto;padding:16px;display:grid;gap:14px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.metric{font-size:24px;font-weight:750;margin-top:6px}.muted{color:var(--muted);font-size:12px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}input,select,button{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0c1727;color:#edf3fa;font-size:14px}button{background:#176b55;border:0;font-weight:700;cursor:pointer}button:disabled{opacity:.5}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.actions button{width:auto;min-width:140px}.status{padding:10px 12px;border-radius:9px;background:#0c1727;color:var(--muted);font-size:13px;margin-top:10px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:950px;font-size:13px}th,td{text-align:right;padding:11px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}.buy{color:var(--green);font-weight:800}.empty{text-align:center;color:var(--muted);padding:28px}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#123c34;color:#7ce0b8;font-size:11px}.phase{display:inline-block;padding:4px 8px;border-radius:16px;font-size:11px;font-weight:700}.phase.pre{background:#4a351b;color:#ffd08a}.phase.high{background:#123c34;color:#7ce0b8}.phase.confirmed{background:#33451a;color:#d9f99d}.metric.pre{color:var(--orange)}.metric.high{color:var(--green)}.metric.confirmed{color:var(--lime)}details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}summary{cursor:pointer;font-weight:700}ul{padding-right:20px;color:var(--muted);line-height:1.9}footer{color:var(--muted);font-size:11px;text-align:center;padding:8px}.hint{color:var(--muted);font-size:12px;line-height:1.7;margin-top:8px}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:1fr 1fr}h1{font-size:20px}.actions button{flex:1}}
+</style></head>
+<body>
+<header><h1>◈ Ziyad Scanner AI — EXPLOSION v0.4</h1><div class="sub">Binance Spot USDT · PRE-EXPLOSION · HIGH MOMENTUM · CONFIRMED EXPLOSION · مراقبة فقط ولا ينفذ صفقات</div></header>
+<main>
+<section class="cards">
+ <div class="card"><div class="muted">أزواج USDT النشطة بعد الاستبعادات</div><div class="metric" id="pairs">—</div></div>
+ <div class="card"><div class="muted">اجتازت حد سيولة 24 ساعة</div><div class="metric" id="liquid">—</div></div>
+ <div class="card"><div class="muted">إجمالي الإشارات المؤهلة</div><div class="metric buy" id="signals">0</div></div>
+ <div class="card"><div class="muted">حالة الفحص</div><div class="metric" style="font-size:17px" id="state">متوقف</div></div>
+</section>
+<section class="panel">
+ <strong>إعدادات الفحص — إعداد واحد للماسح العادي والمحرك الحي</strong>
+ <div class="controls" style="margin-top:12px">
+  <div><label for="interval">الفريم</label><select id="interval"><option value="1m">دقيقة</option><option value="5m" selected>5 دقائق</option><option value="15m">15 دقيقة</option><option value="1h">ساعة</option><option value="4h">4 ساعات</option></select></div>
+  <div><label for="minVolume">أقل حجم تداول خلال 24 ساعة (USDT)</label><input id="minVolume" type="number" value="1000000" min="0" step="100000"><div class="hint">القيمة الافتراضية مليون USDT. غيّرها كما تريد، وتُطبّق على الفحص العادي والحي عند تشغيل كل منهما.</div></div>
+  <div><label for="candleLimit">عدد الشموع لكل زوج</label><select id="candleLimit"><option>120</option><option selected>150</option><option>200</option></select></div>
+ </div>
+ <div class="actions"><button id="scanBtn">ابدأ الفحص</button><button id="stopBtn" disabled>إيقاف الفحص</button><button id="exportBtn" style="background:#29415f">تصدير النتائج CSV</button></div>
+ <div class="status" id="status">جاهز. حد السيولة الحالي مليون USDT خلال 24 ساعة.</div>
+</section>
+<section class="cards">
+ <div class="card"><div class="muted">PRE-EXPLOSION — الشموع المغلقة</div><div class="metric pre" id="preCount">0</div></div>
+ <div class="card"><div class="muted">HIGH MOMENTUM — الشموع المغلقة</div><div class="metric high" id="highCount">0</div></div>
+ <div class="card"><div class="muted">CONFIRMED EXPLOSION — الشموع المغلقة</div><div class="metric confirmed" id="confirmedCount">0</div></div>
+ <div class="card"><div class="muted">حد السيولة المختار</div><div class="metric" style="font-size:18px" id="minVolumeLabel">1,000,000 USDT</div></div>
+</section>
+<section class="panel">
+ <div class="topline"><strong>إشارات الشموع المغلقة</strong><span class="pill">مرتبة حسب قوة الإشارة</span></div>
+ <div class="tablewrap"><table><thead><tr><th>الزوج</th><th>المرحلة</th><th>السعر</th><th>ارتفاع الشمعة</th><th>مضاعف الحجم</th><th>التقييم الفني</th><th>حجم 24س USDT</th><th>مستوى الإبطال الأولي</th><th>وقت الشمعة</th></tr></thead><tbody id="results"><tr><td colspan="9" class="empty">ابدأ الفحص لعرض PRE وHIGH وCONFIRMED</td></tr></tbody></table></div>
+</section>
+<section class="panel" id="earlyEnginePanel">
+ <div class="topline"><strong>محرك الانفجار المبكر — بيانات حية</strong><span class="pill">Binance WebSocket · مراقبة فقط</span></div>
+ <div class="cards" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px">
+  <div class="card"><div class="muted">أزواج تحت المراقبة الحية</div><div class="metric" id="liveMonitored">0</div></div>
+  <div class="card"><div class="muted">PRE-EXPLOSION حي</div><div class="metric pre" id="livePreCount">0</div></div>
+  <div class="card"><div class="muted">HIGH MOMENTUM حي</div><div class="metric high" id="liveHighCount">0</div></div>
+  <div class="card"><div class="muted">CONFIRMED حي</div><div class="metric confirmed" id="liveConfirmedCount">0</div></div>
+ </div>
+ <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px">
+  <div class="card"><div class="muted">إجمالي المرشحين الأحياء</div><div class="metric buy" id="liveCandidatesCount">0</div></div>
+  <div class="card"><div class="muted">حالة WebSocket</div><div class="metric" style="font-size:16px" id="liveWsState">متوقف</div></div>
+ </div>
+ <div class="actions"><button id="liveStart">تشغيل المحرك الحي</button><button id="liveStop" disabled style="background:#5b3340">إيقاف المحرك الحي</button></div>
+ <div class="status" id="liveStatus">المحرك متوقف. سيستخدم نفس حد السيولة الموجود أعلى الصفحة، ويراقب أعلى 80 زوجًا مؤهلًا.</div>
+ <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>الزوج</th><th>المرحلة</th><th>السعر</th><th>تغير 60 ثانية</th><th>حجم 60 ثانية / المتوسط</th><th>ضغط الشراء</th><th>السبريد</th><th>التقييم</th><th>آخر تحديث</th></tr></thead><tbody id="liveResults"><tr><td colspan="9" class="empty">لا توجد مرشحات حية بعد</td></tr></tbody></table></div>
+ <div class="hint">PRE وHIGH يعتمدان على تدفق الصفقات الحية. CONFIRMED لا يظهر إلا بعد إغلاق شمعة الدقيقة واجتياز شروط التأكيد. لا تنفذ هذه الصفحة أي صفقات.</div>
+</section>
+<details><summary>منطق الإشارات في v0.4</summary><ul>
+<li>السوق: Binance Spot USDT فقط، مع استبعاد العملات المستقرة وقائمة محلية محدودة من عملات الميم.</li>
+<li>فلتر حجم التداول: قيمة قابلة للتعديل من المستخدم، افتراضيًا 1,000,000 USDT خلال آخر 24 ساعة. نفس الحقل يستخدمه الماسح العادي ومحرك WebSocket عند بدء كل منهما.</li>
+<li>PRE-EXPLOSION: الشمعة المغلقة ترتفع من 0.8% إلى أقل من 3%، وحجمها لا يقل عن 2.5 ضعف متوسط 20 شمعة سابقة، مع اختراق قمة 20 شمعة وإغلاق قوي.</li>
+<li>HIGH MOMENTUM: تقييم لا يقل عن 80/100، ارتفاع لا يقل عن 1.2%، حجم لا يقل عن ضعفي المتوسط، اختراق المقاومة، إغلاق قوي، والسعر أعلى EMA20 وEMA50.</li>
+<li>CONFIRMED EXPLOSION: ارتفاع 3% أو أكثر، وحجم لا يقل عن 3 أضعاف المتوسط، واختراق القمة، وإغلاق قوي، والسعر أعلى EMA20 وEMA50. في المحرك الحي لا يُسجل التأكيد إلا بعد إغلاق شمعة الدقيقة.</li>
+<li>التقييم من 100 مقياس فني إرشادي وليس احتمال نجاح. مستوى الإبطال الأولي هو أدنى الشمعة المرصودة وليس أمر وقف خسارة مضمون التنفيذ.</li>
+<li>محرك WebSocket يراقب أعلى 80 زوجًا مؤهلًا حسب حجم تداول 24 ساعة، وليس كل الأزواج تفصيليًا.</li>
+</ul></details>
+<details><summary>حدود وتنبيهات</summary><ul>
+<li>لا توجد مفاتيح API ولا أوامر تداول ولا تنفيذ شراء أو بيع.</li>
+<li>المحرك الحي يعمل فقط أثناء بقاء صفحة Safari مفتوحة ونشطة؛ قد تتوقف التحديثات في الخلفية.</li>
+<li>عند تغيير حد 24 ساعة، أوقف المحرك الحي وأعد تشغيله لتطبيق الحد الجديد عليه. الماسح العادي يقرأ القيمة عند كل فحص.</li>
+<li>قائمة استبعاد الميم محدودة وغير شاملة، وليست تصنيفًا شرعيًا.</li>
+<li>يجب اختبار الإشارات تاريخيًا واحتساب الرسوم والانزلاق السعري. لا تعتمد على التقييم وحده لاتخاذ قرار تداول.</li>
+</ul></details>
+<footer>ZIYAD SCANNER AI v0.4 · Binance public market data · Monitoring only · No trade execution</footer>
+</main>
+<script src="app.js?v=0.4"></script><script src="early-engine.js?v=0.4"></script>
+</body></html>
