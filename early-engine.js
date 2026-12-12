@@ -6,7 +6,7 @@
   "use strict";
   const REST = ["https://api.binance.com", "https://api1.binance.com"];
   const WS_BASE = "wss://stream.binance.com:9443/ws";
-  const MIN_QUOTE_VOLUME = 5_000_000;
+  const MIN_QUOTE_VOLUME = 1000000;
   const MAX_WATCH = 80;
   const EXCLUDED_QUOTES = new Set(["USDC","FDUSD","TUSD","USDP","DAI","USDE","BUSD","USTC","EUR","TRY","BRL","GBP","AUD","BIDR","IDRT","UAH","NGN","RUB","ZAR","PLN","RON","ARS","JPY"]);
   const MEME_BASE = new Set(["DOGE","SHIB","PEPE","FLOKI","BONK","WIF","BOME","MEME","TURBO","PONKE","BRETT","MOG","NEIRO","CAT","PEPE2","BABYDOGE","LUNC","1000SATS"]);
